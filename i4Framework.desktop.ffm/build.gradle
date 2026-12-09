@@ -1,0 +1,17 @@
+tasks.withType(JavaCompile).configureEach {
+    options.release = 22
+}
+
+configurations.configureEach {
+    if (canBeConsumed) {
+        attributes {
+            attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 8)
+        }
+    }
+}
+
+dependencies {
+    api project(':i4Utils')
+    api project(':i4Framework')
+    api project(':i4Framework.desktop')
+}

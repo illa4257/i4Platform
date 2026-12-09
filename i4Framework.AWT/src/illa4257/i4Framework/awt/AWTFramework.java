@@ -7,6 +7,7 @@ import illa4257.i4Framework.base.events.Event;
 import illa4257.i4Framework.base.styling.BaseTheme;
 import illa4257.i4Framework.desktop.DesktopFramework;
 import illa4257.i4Utils.MiniUtil;
+import illa4257.i4Utils.annotations.NotNull;
 import illa4257.i4Utils.logger.i4Logger;
 
 import java.awt.*;
@@ -143,6 +144,17 @@ public class AWTFramework extends DesktopFramework {
         EventQueue.invokeLater(runnable);
     }
 
+    @Override
+    public boolean isMainThread() {
+        return EventQueue.isDispatchThread();
+    }
+
+    @Override
+    public void runOnMainThread(final Runnable runnable) {
+        EventQueue.invokeLater(runnable);
+    }
+
+    @NotNull
     @Override
     public FrameworkWindow newWindow(final Window window) {
         return new AWTWindow(this, window);

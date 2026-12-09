@@ -1,0 +1,8 @@
+{
+  "resources": [
+    { "glob": "illa4257/i4Framework/**/*.ini" },
+    { "glob": "illa4257/i4Framework/**/*.css" },
+    { "glob": "illa4257/i4Framework/**/*.svg" },
+    { "glob": "illa4257/i4Framework/**/*.png" }
+  ]
+}

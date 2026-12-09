@@ -15,15 +15,20 @@ import illa4257.i4Framework.base.curves.Curve;
 import illa4257.i4Framework.base.events.components.ActionEvent;
 import illa4257.i4Framework.base.events.components.StyleUpdateEvent;
 import illa4257.i4Framework.base.graphics.Color;
+import illa4257.i4Framework.base.graphics.Sprite;
 import illa4257.i4Framework.base.points.ops.PPointSubtract;
 import illa4257.i4Framework.base.points.Point;
 import illa4257.i4Framework.base.points.numbers.NumberPointMultiplier;
 import illa4257.i4Framework.base.styling.BaseTheme;
 import illa4257.i4Framework.base.utils.CSSParser;
+import illa4257.i4Utils.Arch;
+import illa4257.i4Utils.JavaInfo;
+import illa4257.i4Utils.logger.Level;
+import illa4257.i4Utils.logger.LogHandler;
+import illa4257.i4Utils.logger.PrintStreamLogHandler;
 import illa4257.i4Utils.logger.i4Logger;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.Arrays;
 
 import static illa4257.i4Framework.base.styling.Unit.DP;
@@ -45,7 +50,22 @@ public class i4Test {
         final Window w = fw.getWindow();
         w.setTitle("i4Test");
 
-        final Component c = new Component();
+        final Component c = new Component() {
+            private final Sprite sprite = framework.getSprite("assets:///illa4257/i4Framework/icons/home.svg");
+
+            @Override
+            public void paint(Context context) {
+                super.paint(context);
+
+                final float s1 = 32 * dp.calcFloat(), s2 = 256 * dp.calcFloat();
+                context.setPaint(Color.GRAY);
+                context.fillRect(0, 0, s1, s1);
+                context.drawSprite(sprite, 0, 0, s1, s1);
+                context.setPaint(Color.DARK_GRAY);
+                context.fillRect(s1, 0, s2, s2);
+                context.drawSprite(sprite, s1, 0, s2, s2);
+            }
+        };
         c.setStartX(w.safeStartX);
         c.setStartY(w.safeStartY);
         c.setWidth(new NumberPointMultiplier(360, w.dp));
@@ -68,6 +88,25 @@ public class i4Test {
         l.setHeight(24 * 3, DP);
         w.add(l);
 
+        final Label dbg = new Label();
+        dbg.setStartX(w.safeStartX);
+        dbg.setEndX(w.safeEndX);
+        dbg.setStartY(l.endY);
+        dbg.setEndY(w.safeEndY);
+
+        dbg.text = JavaInfo.CURRENT.distribution + "\n" +
+                JavaInfo.CURRENT.majorVersion + "\n" +
+                        JavaInfo.CURRENT.path + "\n" +
+                System.getProperty("java.vm.name") + "\n" +
+                System.getProperty("java.runtime.name") + "\n" +
+                JavaInfo.CURRENT.canLoadClass + "\n" +
+                JavaInfo.CURRENT.canLoadDex + "\n" +
+                JavaInfo.CURRENT.canDynamicLoad + "\n" +
+
+                dbg(Arch.JVM) + "\n" + dbg(Arch.REAL) + "\n" + (new File("latest.txt").getAbsolutePath());
+
+        w.add(dbg);
+
         final Panel pc = new Panel();
         final Point pcw = new NumberPointMultiplier(288, w.dp), d8 = new NumberPointMultiplier(8, w.dp), pch = new NumberPointMultiplier(112, w.dp);
         pc.setStartX(new NumberPointMultiplier(new PPointSubtract(w.width, pcw), .5f));
@@ -83,8 +122,22 @@ public class i4Test {
         cb.setHeight(32, DP);
         cb.options = Arrays.asList("TEST", "GG", "Hello, world!");
         pc.add(cb);
+        L.registerHandler(new LogHandler() {
+            @Override
+            public void log(Level level, String prefix, String message) {
+                dbg.text += "\n" + level + "," + prefix + ": " + message;
+                dbg.repaint();
+            }
+        });
+        try {
+            if (!Arch.JVM.IS_ANDROID)
+                L.registerHandler(new PrintStreamLogHandler(new PrintStream("latest.txt")));
+        } catch (FileNotFoundException e) {
+            L.e(e);
+        }
 
         final Button b = new Button("TEST");
+        b.style.set("sprite", "url(\"assets:///illa4257/i4Framework/icons/home.svg\") url(\"assets:///illa4257/i4Framework/icons/home.svg\") url(\"assets:///illa4257/i4Framework/icons/home.svg\")");
         b.addEventListener(ActionEvent.class, e -> framework.newPopupMenu(b)
                 .add("test", () -> framework.newDialog(w)
                         .setTitle("Test")
@@ -98,7 +151,8 @@ public class i4Test {
                         })
                         .show())
                 .add("test 2", () -> {
-                    framework.newFileChooser(w).start(() -> {});
+                    framework.newFileChooser(w).start(() -> {
+                    });
                 })
                 .show());
         b.style.set("left", "16dp");
@@ -142,6 +196,10 @@ public class i4Test {
         w.setHeight(480, DP);
         w.center();
         w.setVisible(true);
+    }
+
+    private static String dbg(final Arch arch) {
+        return arch.arch + " | " + arch.osName + " | " + arch.osVersion + " | " + arch.vendor;
     }
 
     public static void onThemeChange(final String theme, final BaseTheme baseTheme) {

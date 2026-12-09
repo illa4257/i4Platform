@@ -1,0 +1,11 @@
+def release = tasks.named('compileJava', JavaCompile).map { it.options.release.getOrElse(8) }.get()
+
+dependencies {
+    api project(':i4Utils')
+    api project(':i4Framework')
+    runtimeOnly project(':i4Framework.desktop.ffm')
+    if (release >= 22)
+        compileOnly 'net.java.dev.jna:jna-platform:5.17.0'
+    else
+        implementation 'net.java.dev.jna:jna-platform:5.17.0'
+}

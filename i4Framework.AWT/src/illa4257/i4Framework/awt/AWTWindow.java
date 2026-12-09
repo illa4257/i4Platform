@@ -110,7 +110,7 @@ public class AWTWindow extends Frame implements FrameworkWindow {
         if (b == isVisible())
             return;
         if (b) {
-            if (!window.frameworkWindow.setIfNull(this))
+            if (!window.frameworkWindow.compareAndSet(null, this))
                 return;
             window.dp.set(new NumberPoint(getToolkit().getScreenResolution() / 96f));
             window.sp.set(window.dp);

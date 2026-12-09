@@ -1,7 +1,8 @@
 package illa4257.i4test;
 
-import illa4257.i4Utils.bytecode.ClassFile;
+import illa4257.i4Utils.ir.bytecode.ClassFile;
 import illa4257.i4Utils.ir.*;
+import illa4257.i4Utils.ir.js.IR2JS;
 import illa4257.i4Utils.logger.AnsiColoredPrintStreamLogHandler;
 import illa4257.i4Utils.logger.i4Logger;
 

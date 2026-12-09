@@ -7,6 +7,8 @@
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
+    <orderEntry type="library" name="lwjgl" level="application" />
+    <orderEntry type="module" module-name="i4Framework.AWT" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="i4Utils" />
     <orderEntry type="module" module-name="i4Framework" />
@@ -15,6 +17,7 @@
     <orderEntry type="library" name="net.java.dev.jna.platform" level="application" />
     <orderEntry type="module" module-name="i4Framework.android" />
     <orderEntry type="library" scope="PROVIDED" name="android" level="application" />
-    <orderEntry type="module" module-name="i4Framework.AWT" />
+    <orderEntry type="library" name="tools.jackson.core" level="application" />
+    <orderEntry type="module" module-name="i4Framework.lwjgl3" />
   </component>
 </module>

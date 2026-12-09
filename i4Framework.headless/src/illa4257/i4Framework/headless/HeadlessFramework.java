@@ -5,6 +5,7 @@ import illa4257.i4Framework.base.FrameworkWindow;
 import illa4257.i4Framework.base.components.Component;
 import illa4257.i4Framework.base.components.Window;
 import illa4257.i4Framework.base.events.Event;
+import illa4257.i4Utils.annotations.NotNull;
 
 import java.io.File;
 import java.util.function.Function;
@@ -38,6 +39,7 @@ public class HeadlessFramework extends Framework {
     @Override public void fireAllWindows(final Function<Window, Event> event) {}
     @Override public boolean isUIThread(final Component component) { return false; }
     @Override public void invokeLater(final Runnable runnable) {}
+    @NotNull
     @Override public FrameworkWindow newWindow(final Window window) { return null; }
 
     @Override public File getLocalAppDataDir() { return localAppDataDir; }

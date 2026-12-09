@@ -1,0 +1,9 @@
+repositories {
+
+}
+
+dependencies {
+    api project(':i4Utils')
+    api project(':i4Framework')
+    api project(':i4Framework.desktop')
+}

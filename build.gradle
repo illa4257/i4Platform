@@ -1,0 +1,26 @@
+ext {
+    androidTarget = '36'
+}
+
+def release = providers.gradleProperty('release')
+        .map { it.toInteger() }
+        .orElse(8)
+        .get()
+
+subprojects {
+    if (name != 'i4TestApp')
+        apply plugin: 'java-library'
+    else
+        apply plugin: 'java'
+
+    group = 'i4Platform'
+    version = '1.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.release = release
+    }
+}

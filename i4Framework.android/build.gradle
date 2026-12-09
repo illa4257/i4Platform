@@ -1,0 +1,9 @@
+dependencies {
+    def sdkRoot = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
+    if (sdkRoot != null) {
+        compileOnly files("${sdkRoot}/platforms/android-${androidTarget}/android.jar")
+    }
+
+    api project(':i4Utils')
+    api project(':i4Framework')
+}

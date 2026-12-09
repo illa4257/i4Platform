@@ -1,0 +1,8 @@
+include 'i4Utils'
+include 'i4Framework'
+
+include 'i4Framework.desktop'
+include 'i4Framework.desktop.ffm'
+include 'i4Framework.swing'
+
+include 'i4Framework.android'

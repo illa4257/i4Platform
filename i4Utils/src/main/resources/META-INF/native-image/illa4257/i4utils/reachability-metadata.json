@@ -1,0 +1,10 @@
+{
+  "reflection": [
+    {
+      "type": "illa4257.i4Utils.SemVer",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    }
+  ]
+}
