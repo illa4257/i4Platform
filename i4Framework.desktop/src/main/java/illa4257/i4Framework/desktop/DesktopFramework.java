@@ -41,20 +41,22 @@ public abstract class DesktopFramework extends Framework {
     public static final DesktopCompat compatibility;
 
     private static DesktopCompat initCompat() {
-        try {
-            final Object linker = Class.forName("java.lang.foreign.Linker").getMethod("nativeLinker").invoke(null);
-            if (linker != null)
-                return (DesktopCompat) Objects.requireNonNull(
-                        Class.forName("illa4257.i4Framework.desktop.ffm.win32.FFMWinCompat")
-                        .getConstructor().newInstance());
-        } catch (final Throwable ex) {
-            if (!(ex instanceof ClassNotFoundException))
-                L.d(ex);
-        }
-        if (JavaInfo.CURRENT.canDynamicLoad)
+        if (Arch.JVM.IS_WINDOWS) {
             try {
-                return new JNAWinCompat();
-            } catch (final Throwable ignored) {}
+                final Object linker = Class.forName("java.lang.foreign.Linker").getMethod("nativeLinker").invoke(null);
+                if (linker != null)
+                    return (DesktopCompat) Objects.requireNonNull(
+                            Class.forName("illa4257.i4Framework.desktop.ffm.win32.FFMWinCompat")
+                                    .getConstructor().newInstance());
+            } catch (final Throwable ex) {
+                if (!(ex instanceof ClassNotFoundException))
+                    L.d(ex);
+            }
+            if (JavaInfo.CURRENT.canDynamicLoad)
+                try {
+                    return new JNAWinCompat();
+                } catch (final Throwable ignored) {}
+        }
         return DesktopCompat.NONE;
     }
 
