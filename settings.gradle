@@ -1,3 +1,5 @@
+include 'tools'
+
 include 'i4Utils'
 include 'i4Framework'
 
